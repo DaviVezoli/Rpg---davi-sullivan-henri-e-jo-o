@@ -26,7 +26,7 @@ while True:
 
     if opcao == "1":
             print("\n--- VISUALIZAÇÂO DA GUILDA ---")
-            Guilda.relatorio(Guilda)
+            Guilda.relatorio()
 
         
     elif opcao == "2":

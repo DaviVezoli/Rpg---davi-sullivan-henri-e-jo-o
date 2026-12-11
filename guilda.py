@@ -64,3 +64,5 @@ class Inimigo(Personagem):
                 break
 
 guilda = Guilda("Avengers", 8)
+
+inimigo= Inimigo("Wanda", 20, 7)
