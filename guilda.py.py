@@ -35,10 +35,10 @@ class Guilda:
         for p in self.membros:
             print(p)
 
-    def atacar_todos(self, alvo):
+    def atacar_todos(self, Inimigo):
         for p in self.membros:
             if p.esta_vivo():
-                p.atacar(alvo)
+                p.atacar(Inimigo)
 
     def curar_todos(self, pontos):
         for p in self.membros:
