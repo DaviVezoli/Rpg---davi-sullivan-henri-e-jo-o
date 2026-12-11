@@ -19,9 +19,9 @@ class Personagem:
         if self._vida < 0:
             self._vida = 0
 
-    def atacar(self, alvo):
-        print(self.nome, "ataca", alvo.nome)
-        alvo.receber_dano(self._forca)
+    def atacar(self, Inimigo):
+        print(self.nome, "ataca", Inimigo.nome)
+        Inimigo.receber_dano(self._forca)
 
 
 
@@ -30,41 +30,30 @@ class Mago(Personagem):
         super().__init__(nome, vida, forca)
         self.mana = mana
 
-    def atacar(self, alvo):           
+    def atacar(self, Inimigo):           
         if self.mana < 10:
             print(self.nome, "esta sem mana!")
             return
         self.mana = self.mana - 10
-        print(self.nome, "lanca uma bola de fogo em", alvo.nome)
-        alvo.receber_dano(self._forca * 2)
+        print(self.nome, "lanca uma bola de fogo em", Inimigo.nome)
+        Inimigo.receber_dano(self._forca * 2)
 
 
-mago = Mago("Kael", 12, 8, 30)
-goblin = Personagem("Goblin", 40, 5)
-
-mago.atacar(goblin)
-goblin.mostrar()
-print("mana do mago:", mago.mana)
-
-
+mago = Mago("Stephen Strange", 12, 8, 30)
 
 class Curandeiro(Personagem):
-    def atacar(self, alvo):
-        print(self.nome, "da um cajadada sem vontade em", alvo.nome)
-        alvo.receber_dano(self._forca // 2)  
-
-
-alvo = Personagem("Goblin", 60, 5)
-
+    def atacar(self, Inimigo):
+        print(self.nome, "da um cajadada sem vontade em", Inimigo.nome)
+        Inimigo.receber_dano(self._forca // 2)
+        
+curandeiro = Curandeiro("Rocket Racoon", 12, 10)
 
 
 class Guerreiro(Personagem):
-    def atacar(self, alvo):
+    def atacar(self, Inimigo):
         print(self.nome, "solta um grito de guerra!")
-        super().atacar(alvo)
+        super().atacar(Inimigo)
 
-guerreiro = Guerreiro("Thorn", 20, 12)
-guerreiro.atacar(goblin)
-goblin.mostrar()
+guerreiro = Guerreiro("Steve Rogers", 20, 12)
 
 
