@@ -55,5 +55,4 @@ class Guerreiro(Personagem):
         super().atacar(Inimigo)
 
 guerreiro = Guerreiro("Steve Rogers", 20, 12)
-
-
+ 
