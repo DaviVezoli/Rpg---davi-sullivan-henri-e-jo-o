@@ -1,3 +1,5 @@
+# Criador: Davi
+
 from ast import main
 
 from personagens import Mago, Guerreiro, Curandeiro
@@ -45,10 +47,9 @@ while True:
         print("\n--- GUILDA CURADA! ---")
         Guilda.curar_todos(5)  
 
-        # acho que não tem essa parte  mas já deixei pronta 
-        #if inimigo.esta_vivo():
-            #print(f"\n--- CONTRA-ATAQUE DE {inimigo.nome.upper()} ---")
-            #inimigo.atacar_guilda(guilda)
+        if Inimigo.esta_vivo():
+            print(f"\n--- CONTRA-ATAQUE DE {Inimigo.nome.upper()} ---")
+            Inimigo.atacar_guilda(Guilda)
 
         turnos += 1
 

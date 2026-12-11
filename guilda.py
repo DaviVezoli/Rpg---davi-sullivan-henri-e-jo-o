@@ -1,3 +1,5 @@
+# Criador: Henri
+
 from personagens import Personagem
 
 

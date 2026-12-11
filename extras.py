@@ -1,3 +1,5 @@
+# Criador: João
+
 import random
 from guilda import Guilda, Inimigo
 
