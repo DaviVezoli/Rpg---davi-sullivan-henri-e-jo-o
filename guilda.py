@@ -61,4 +61,4 @@ class Inimigo(Personagem):
                 self.atacar(personagem)
                 break
 
-guilda = ("Avengers", 8)
+guilda = Guilda("Avengers", 8)
