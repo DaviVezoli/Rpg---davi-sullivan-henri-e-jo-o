@@ -27,7 +27,7 @@ class Guilda:
         return sum(p.get_vida() for p in self.membros)
 
     def relatorio(self):
-        print(f"\nGuilda: {self.nome}")
+        print(f"Guilda: {self.nome}")
         print(f"Membros: {self.quantos()}")
         print(f"Vivos: {self.vivos()}")
         print(f"Vida total: {self.vida_total()}")
@@ -54,9 +54,11 @@ class Inimigo(Personagem):
     def __init__(self, nome, vida, forca):
         super().__init__(nome, vida, forca)
 
-    def atacar_guilda(self, guilda):
-        for personagem in guilda.get_membros():
+    def atacar_guilda(self, Guilda):
+        for personagem in Guilda.get_membros():
             if personagem.esta_vivo():
                 print(f"{self.nome} atacou {personagem.nome}!")
                 self.atacar(personagem)
                 break
+
+guilda = ("Avengers", 8)

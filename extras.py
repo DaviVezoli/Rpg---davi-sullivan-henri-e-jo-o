@@ -1,4 +1,6 @@
 import random
+from guilda import Guilda, Inimigo
+
 
 # ==========================================
 # 1. FUNÇÕES DE SORTE (Dano e Crítico)
@@ -31,7 +33,7 @@ def eh_critico():
 # 2. FUNÇÃO DE SALVAMENTO (Arquivos)
 # ==========================================
 
-def salvar(guilda, arquivo="save_guilda.txt"):
+def salvar(Guilda, arquivo="save_guilda.txt"):
     """
     Recebe o objeto 'guilda' e salva o estado atual em um arquivo de texto.
     """
@@ -39,7 +41,7 @@ def salvar(guilda, arquivo="save_guilda.txt"):
         f.write("=== REGISTRO DA GUILDA ===\n")
         
         # Usa o método get_membros() combinado no contrato da classe Guilda
-        for membro in guilda.get_membros():
+        for membro in Guilda.get_membros():
             # Ao fazer str(membro), o Python chama automaticamente o __str__ do Personagem
             f.write(str(membro) + "\n")
             
@@ -50,7 +52,7 @@ def salvar(guilda, arquivo="save_guilda.txt"):
 # 3. FUNÇÃO DE PLACAR (Resumo da Batalha)
 # ==========================================
 
-def placar(guilda, inimigo, turnos):
+def placar(Guilda, Inimigo, turnos):
     """
     Exibe no terminal o resumo da partida usando os métodos do contrato.
     """
@@ -58,14 +60,14 @@ def placar(guilda, inimigo, turnos):
     print("       PLACAR DA PARTIDA      ")
     print("==============================")
     print(f"Turnos jogados: {turnos}")
-    print(f"Membros vivos: {guilda.vivos()} de {guilda.quantos()}")
-    print(f"Vida total da guilda: {guilda.vida_total()}")
-    print(f"Vida do inimigo: {inimigo.get_vida()}")
+    print(f"Membros vivos: {Guilda.vivos()} de {Guilda.quantos()}")
+    print(f"Vida total da guilda: {Guilda.vida_total()}")
+    print(f"Vida do inimigo: {Inimigo.get_vida()}")
     
     # Verifica a condição de fim de jogo usando os métodos do contrato
-    if guilda.foi_derrotada():
+    if Guilda.foi_derrotada():
         print("Resultado: A Guilda foi derrotada!")
-    elif not inimigo.esta_vivo():
+    elif not Inimigo.esta_vivo():
         print("Resultado: Vitória! O inimigo caiu!")
     else:
         print("Resultado: Batalha em andamento...")

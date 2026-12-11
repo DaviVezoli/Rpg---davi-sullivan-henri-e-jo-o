@@ -1,6 +1,8 @@
+from ast import main
+
 from personagens import Mago, Guerreiro, Curandeiro
 from guilda import Guilda, Inimigo
-#import extras
+import extras
 
 def mostrar_menu():
     print("\nA guilda", Guilda, "enfrenta o", Inimigo)
@@ -22,18 +24,18 @@ while True:
 
     if opcao == "1":
             print("\n--- VISUALIZAÇÂO DA GUILDA ---")
-            guilda.relatorio()
+            Guilda.relatorio(Guilda)
 
         
     elif opcao == "2":
         print("\n--- A GUILDA ATACA! ---")
-        guilda.atacar_todos(inimigo)
+        Guilda.atacar_todos(Inimigo)
 
             
-        if inimigo.esta_vivo():
+        if Inimigo.esta_vivo():
             print("--- O INIMIGO AINDA ESTÁ VIVO ---")
-            print(f"\n--- O {inimigo.nome.upper()} CONTRA-ATACA ---")
-            inimigo.atacar_guilda(guilda)
+            print(f"\n--- O {Inimigo.nome.upper()} CONTRA-ATACA ---")
+            Inimigo.atacar_guilda(Guilda)
 
         turnos += 1
 
@@ -41,7 +43,7 @@ while True:
     elif opcao == "3":
         print("\n--- TODOS DA GUILDA BEBEM UMA POÇÃO DE CURA! ---")
         print("\n--- GUILDA CURADA! ---")
-        guilda.curar_todos(5)  
+        Guilda.curar_todos(5)  
 
         # acho que não tem essa parte  mas já deixei pronta 
         #if inimigo.esta_vivo():
@@ -53,12 +55,12 @@ while True:
         
     elif opcao == "4":
         print("\n--- PLACAR ---")
-        placar(guilda, inimigo, turnos)
+        extras.placar(Guilda, Inimigo, turnos)
 
         
     elif opcao == "5":
         print("\n--- SALVANDO ---")
-        salvar(guilda, "save_rpg.txt")
+        extras.salvar(Guilda)
         print("Progresso salvo em 'save_rpg.txt'!")
 
     elif opcao == "0":
@@ -70,19 +72,19 @@ while True:
         continue
 
       
-    if not inimigo.esta_vivo():
+    if not Inimigo.esta_vivo():
         print("\n==============================================")
-        print(f"VITÓRIA! A guilda derrotou {inimigo.nome} no turno {turnos - 1}!")
+        print(f"VITÓRIA! A guilda derrotou {Inimigo.nome} no turno {turnos - 1}!")
         print("==============================================")
-        placar(guilda, inimigo, turnos - 1)
+        extras.placar(Guilda, Inimigo, turnos - 1)
         break
 
     
-    if guilda.foi_derrotada():
+    if Guilda.foi_derrotada():
         print("\n==============================================")
         print("DERROTA! Todos os membros da guilda caíram.")
         print("==============================================")
-        placar(guilda, inimigo, turnos - 1)
+        extras.placar(Guilda, Inimigo, turnos - 1)
         break
 
 if __name__=="__main__":
