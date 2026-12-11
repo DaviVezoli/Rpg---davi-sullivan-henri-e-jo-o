@@ -1,21 +1,6 @@
-#from personagens import Mago, Guerreiro, Curandeiro
-#from guilda import Guilda, Inimigo
+from personagens import Mago, Guerreiro, Curandeiro
+from guilda import Guilda, Inimigo
 #import extras
-
-
-
-#apenas teste
-def criar_guilda():
-    guilda = Guilda("Os Aventureiros", 3)
-    guilda.adicionar(guerreiro("Arthur", 100, 20))
-    guilda.adicionar(mago("Merlin", 70, 30))
-    guilda.adicionar(curandeiro("Elena", 80, 15))
-    return guilda
-
-#apenas teste
-def main():
-    guilda = criar_guilda()
-    inimigo = Inimigo("Dragão Ancestral", 250, 25)
 
 def mostrar_menu():
     print("\nA guilda", Guilda, "enfrenta o", Inimigo)
